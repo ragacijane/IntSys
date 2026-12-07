@@ -1,0 +1,38 @@
+SADRZAJ DZ1.zip (kad azuriras domaci, spakuj samo ovo)
+=======================================================
+
+Fajlovi u zipu su direktno u korenu arhive (bez dodatnog DZ1/ foldera).
+
+UKLJUCI:
+  config.py
+  game.py
+  main.py
+  core/      (agents.py je jedini izmenjen; grid.py, state.py, path.py,
+              map_loader.py, tiles.py su originalni)
+  gui/
+  img/
+  maps/
+
+NEMOJ UKLJUCITI:
+  docs/                     (IMPLEMENTATION_PLAN.md, DEFENSE_GUIDE.md, DZ1.zip, ovaj fajl)
+  .venv/
+  __pycache__/  i  *.pyc
+  .DS_Store
+  .gitignore
+  requirements.txt
+  .git/
+  privremene test skripte
+
+KOMANDA (pokreni iz foldera DZ1; azurira docs/DZ1.zip):
+  rm -f docs/DZ1.zip
+  zip -r docs/DZ1.zip config.py game.py main.py core gui img maps \
+      -x "*/__pycache__/*" "*.pyc" "*.DS_Store"
+
+PROVERA:
+  unzip -l docs/DZ1.zip
+  (treba da bude 28 stavki: 4 foldera + 24 fajla, bez docs/ .venv/ __pycache__)
+
+POKRETANJE (virtuelno okruzenje, pygame):
+  source .venv/bin/activate
+  python main.py maps/map0.txt BFS
+  (ako .venv ne postoji: python3 -m venv .venv && pip install -r requirements.txt)
