@@ -1,0 +1,42 @@
+SADRZAJ DZ2.zip (kad azuriras domaci, spakuj samo ovo)
+=======================================================
+
+Fajlovi u zipu su direktno u korenu arhive (bez dodatnog DZ2/ foldera).
+
+UKLJUCI:
+  config.py
+  game.py
+  main.py
+  core/      (agents.py je jedini fajl koji treba menjati)
+  gui/
+  img/
+  maps/
+
+NEMOJ UKLJUCITI:
+  docs/                     (PDF, plan, ovaj fajl i DZ2.zip)
+  .venv/
+  __pycache__/  i  *.pyc
+  .DS_Store
+  .gitignore
+  .git/
+  privremene test skripte
+
+KOMANDA (pokreni iz foldera DZ2; azurira docs/DZ2.zip):
+  rm -f docs/DZ2.zip
+  zip -r docs/DZ2.zip config.py game.py main.py core gui img maps \
+      -x "*/__pycache__/*" "*.pyc" "*.DS_Store"
+
+PROVERA:
+  unzip -l docs/DZ2.zip
+  Arhiva treba da sadrzi samo izvorni kod, grafiku i mape, bez docs/.
+
+POKRETANJE:
+  python3 -m venv .venv
+  source .venv/bin/activate
+  pip install pygame
+  python main.py maps/map0.txt MaxN MaxN --depth 6 --rounds 20
+
+Za graficki rad ostavi prvog igraca kao Human, na primer:
+  python main.py maps/map0.txt Human Random --depth 6
+
+Za headless rad moraju svi igraci biti AI i mora biti zadat pozitivan --rounds.
